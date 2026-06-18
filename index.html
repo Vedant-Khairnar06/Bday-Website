@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Cella ❤️</title>
+
+    <!-- AOS CSS (for scroll animations) -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0b0c1a 0%, #1a1b3a 100%);
+            color: #f0f0f0;
+            overflow-x: hidden;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ===== STARS BACKGROUND ===== */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: transparent;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        #floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+            user-select: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== COMMON SECTIONS ===== */
+        section {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #ffb3c6;
+            text-shadow: 0 0 20px rgba(255, 179, 198, 0.3);
+            font-weight: 700;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: sway 4s ease-in-out infinite alternate;
+        }
+        .flower1 {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .flower2 {
+            top: 20%;
+            right: 8%;
+            animation-delay: 0.5s;
+        }
+        .flower3 {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 1s;
+        }
+        .flower4 {
+            bottom: 25%;
+            right: 5%;
+            animation-delay: 1.5s;
+        }
+        .flower5 {
+            top: 40%;
+            left: 2%;
+            animation-delay: 0.3s;
+        }
+        @keyframes sway {
+            0% {
+                transform: rotate(-10deg) scale(1);
+            }
+            100% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .top-text {
+            font-size: 1.2rem;
+            color: #feca57;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .birthday-text {
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: #f0f0f0;
+            margin-bottom: 0;
+        }
+
+        .hero-name {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff6b6b);
+            background-size: 300% 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease-in-out infinite;
+            margin: 10px 0;
+        }
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #c0c0e0;
+            margin-top: 10px;
+        }
+
+        /* ===== TIMELINE (REASONS) ===== */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .timeline-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.2);
+        }
+        .timeline-item h3 {
+            font-size: 1.6rem;
+            color: #ffb3c6;
+            margin-bottom: 8px;
+        }
+        .timeline-item p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #d0d0f0;
+        }
+
+        /* ===== PHOTO GALLERY ===== */
+        .photo-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .memory-row {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+        }
+        .memory-row img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .memory-row img:hover {
+            transform: scale(1.05);
+        }
+        .memory-row.left {
+            flex-direction: row;
+        }
+        .memory-row.right {
+            flex-direction: row-reverse;
+        }
+        .memory-note {
+            flex: 1;
+            padding: 10px;
+        }
+        .memory-note h3 {
+            font-size: 1.4rem;
+            color: #feca57;
+            margin-bottom: 6px;
+        }
+        .memory-note p {
+            color: #c0c0e0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 700px) {
+            .memory-row {
+                flex-direction: column !important;
+                text-align: center;
+            }
+            .memory-row img {
+                width: 100%;
+                height: auto;
+                max-height: 300px;
+            }
+            .hero-name {
+                font-size: 4rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== LETTER ===== */
+        .letter {
+            display: flex;
+            justify-content: center;
+        }
+
+        .paper-letter {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 32px;
+            padding: 40px 50px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: left;
+            position: relative;
+        }
+        .paper-letter h2 {
+            font-size: 2.2rem;
+            color: #ffb3c6;
+            margin-bottom: 20px;
+        }
+        .paper-letter p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #e0e0f0;
+            margin-bottom: 16px;
+        }
+        .letter-sign {
+            margin-top: 30px;
+            font-size: 1.1rem;
+            color: #f0f0f0;
+            text-align: right;
+        }
+        .letter-sign span {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #feca57;
+        }
+        .flower-end {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: 20px;
+        }
+
+        
+
+        /* ===== SURPRISE SECTION ===== */
+        .surprise {
+            text-align: center;
+        }
+
+        #surpriseButton {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        #surpriseButton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        #cakeContainer {
+            margin-top: 40px;
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #cake {
+            width: 280px;
+            max-width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+            cursor: grab;
+            user-select: none;
+        }
+        #cake:active {
+            cursor: grabbing;
+        }
+
+        .cake-text {
+            font-size: 1.2rem;
+            color: #feca57;
+            margin-top: 15px;
+        }
+
+        /* ===== CONFETTI OVERLAY ===== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ===== RESPONSIVE FINE-TUNE ===== */
+        @media (max-width: 500px) {
+            .hero {
+                padding: 40px 10px;
+            }
+            .paper-letter {
+                padding: 25px 20px;
+            }
+            .timeline-item {
+                padding: 18px 20px;
+            }
+            .flower {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STARS BACKGROUND -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- FLOATING ELEMENTS -->
+    <div id="floating-elements"></div>
+
+    <!-- CONFETTI CANVAS (hidden by default, used for surprise) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+        <div class="flower flower1">🌸</div>
+        <div class="flower flower2">🌸</div>
+        <div class="flower flower3">🌸</div>
+        <div class="flower flower4">🌼</div>
+        <div class="flower flower5">🌸</div>
+
+        <p class="top-text">✨ A Birthday Gift Made Just For You ✨</p>
+        <h2 class="birthday-text">Happy Birthday,</h2>
+        <h1 class="hero-name">Cella</h1>
+        <p class="hero-subtitle">Today is all about celebrating someone truly special 💙</p>
+    </section>
+
+    <!-- ==================== REASONS SECTION ==================== -->
+    <section>
+        <h2 class="section-title" data-aos="fade-up">Things I Like About You 💙</h2>
+
+        <div class="timeline">
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Your Smile 😊</h3>
+                <p>I don't think you realize how unfairly powerful your smile is. It has this annoying habit of making me smile back every single time.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Your Kindness 🤍</h3>
+                <p>You're the kind of person who makes people feel valued without even trying, and that's something I genuinely admire about you.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Your Love For Cats 😋</h3>
+                <p>Watching you get excited over cats might actually be one of the cutest things about you. I never stood a chance.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Your Sense Of Humour 😂</h3>
+                <p>Somehow you can make the most ordinary conversation become the highlight of my day. That's a talent you should probably be charging for.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>The Way You Brighten My Day ✨</h3>
+                <p>There are days when a single message from you changes my entire mood, and I don't think I've ever properly thanked you for that.</p>
+            </div>
+            <div class="timeline-item" data-aos="fade-right">
+                <h3>Your Makeup Pictures 🙈</h3>
+                <p>Every time you send one, I suddenly forget how to act normal for a few seconds. That's all I'm saying.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHOTO GALLERY ==================== -->
+    <section class="photo-showcase">
+        <h2 class="section-title" data-aos="fade-up">Some Of My Favorite Pictures Of You 📸💙</h2>
+
+        <div class="memory-row left" data-aos="fade-right">
+            <img src="images/pic1.webp" alt="Memory 1" />
+            <div class="memory-note">
+                <h3>One Of My Favorite Smiles ❤️</h3>
+                <p>This picture always manages to make me smile.</p>
+            </div>
+        </div>
+
+        <div class="memory-row right" data-aos="fade-left">
+            <img src="images/pic2.jpg" alt="Memory 2" />
+            <div class="memory-note">
+                <h3>Completely Unfair 🙈</h3>
+                <p>I still don't know how you manage to look this cute without even trying.</p>
+            </div>
+        </div>
+
+        <div class="memory-row left" data-aos="fade-right">
+            <img src="images/pic3.webp" alt="Memory 3" />
+            <div class="memory-note">
+                <h3>This One Deserved A Spot Here ✨</h3>
+                <p>Your tongue is absolutely adorable!</p>
+            </div>
+        </div>
+
+        <div class="memory-row right" data-aos="fade-left">
+            <img src="images/pic4.webp" alt="Memory 4" />
+            <div class="memory-note">
+                <h3>The Cat Lover 😋🐱</h3>
+                <p>Meow! Cats and you always make me smile.</p>
+            </div>
+        </div>
+
+        <div class="memory-row left" data-aos="fade-right">
+            <img src="images/pic5.webp" alt="Memory 5" />
+            <div class="memory-note">
+                <h3>A Picture I Keep Coming Back To 💙</h3>
+                <p>Adorable even when you were a Kid</p>
+            </div>
+        </div>
+
+        <div class="memory-row right" data-aos="fade-left">
+            <img src="images/pic6.webp" alt="Memory 6" />
+            <div class="memory-note">
+                <h3>This One Always Makes Me Smile 😊</h3>
+                <p>The Cutest kid ever seen!!!</p>
+            </div>
+        </div>
+
+        <div class="memory-row left" data-aos="fade-right">
+            <img src="images/pic8.webp" alt="Memory 8" />
+            <div class="memory-note">
+                <h3>Just Gorgeous 🌸</h3>
+                <p>No words, Just pure Beauty</p>
+            </div>
+        </div>
+
+        <div class="memory-row right" data-aos="fade-left">
+            <img src="images/pic9.jpg" alt="Memory 9" />
+            <div class="memory-note">
+                <h3>How Do You Make Every Photo Look Good? 🤨</h3>
+                <p>You're so Photogenic, am Jealous of you</p>
+            </div>
+        </div>
+
+        <div class="memory-row left" data-aos="fade-right">
+            <img src="images/pic10.jpg" alt="Memory 10" />
+            <div class="memory-note">
+                <h3>Saving One Of My Favorites For Last ❤️</h3>
+                <p>Last But not the Least, One of the best and perfect YOU!!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LETTER ==================== -->
+    <section class="letter">
+        <div class="paper-letter" data-aos="zoom-in">
+            <h2>Dear Cella ❤️,</h2>
+            <p>Happy Birthday! 🎉</p>
+            <p>Even though we are miles apart, you are honestly one of my absolute favorite people to talk to.</p>
+            <p>Seeing your messages pop up on my screen always instantly makes my day so much brighter.</p>
+            <p>Getting to know you has been such an amazing part of my year, and I am so incredibly glad we connected.</p>
+            <p>I hope your birthday is exactly as wonderful and special as you are to me.</p>
+            <p>We will definitely have to celebrate properly when we finally meet, but for now, sending you the biggest virtual hug! 😉</p>
+
+            <div class="letter-sign">
+                Forever your friend,
+                <br /><br />
+                <span>Vedant ❤️</span>
+            </div>
+            <div class="flower-end">🌸</div>
+        </div>
+    </section>
+
+    <!-- ==================== MUSIC PLAYER – SPOTIFY STYLE (Fixed Duplication) ==================== -->
+<section class="music-player-section" data-aos="fade-up">
+    <h2 class="section-title">🎵 Playing Just For You 🎵</h2>
+
+    <div class="player-container">
+
+        <!-- ===== NOW PLAYING (Compact Player with Vinyl) ===== -->
+        <div class="now-playing">
+            <div class="now-playing-art">
+                <div class="vinyl-record" id="vinylRecord">
+                    <div class="vinyl-center"></div>
+                </div>
+            </div>
+            <div class="now-playing-info">
+                <span class="now-label">▶ NOW PLAYING</span>
+                <span id="npTitle">Perfect</span>
+                <span id="npArtist">Ed Sheeran</span>
+            </div>
+            <div class="now-playing-controls">
+                <button id="prevBtn" aria-label="Previous">⏮</button>
+                <button id="playPauseBtn" aria-label="Play/Pause">▶</button>
+                <button id="nextBtn" aria-label="Next">⏭</button>
+            </div>
+        </div>
+
+        <!-- ===== PROGRESS BAR with Waveform ===== -->
+        <div class="progress-container">
+            <span id="currentTime">0:00</span>
+            <div class="waveform-wrapper">
+                <div class="waveform-bar"></div><div class="waveform-bar"></div>
+                <div class="waveform-bar"></div><div class="waveform-bar"></div>
+                <div class="waveform-bar"></div><div class="waveform-bar"></div>
+                <div class="waveform-bar"></div><div class="waveform-bar"></div>
+            </div>
+            <input type="range" id="progressBar" value="0" min="0" max="100" step="0.1">
+            <span id="totalDuration">0:00</span>
+        </div>
+
+        <!-- ===== DIVIDER + PLAYLIST LABEL ===== -->
+        <div class="playlist-header">
+            <span class="playlist-label">📋 Playlist</span>
+            <span class="playlist-count">3 songs</span>
+        </div>
+
+        <!-- ===== 3 TRACK CARDS (Playlist) ===== -->
+        <div class="track-list">
+            <!-- Track 1 -->
+            <div class="track-item" data-index="0" data-color="#fbbf24">
+                <span class="track-number">01</span>
+                <button class="track-play-btn" data-index="0">▶</button>
+                <div class="track-info">
+                    <span class="track-title">Perfect</span>
+                    <span class="track-artist">Ed Sheeran</span>
+                </div>
+                <span class="track-duration">4:23</span>
+                <div class="track-equalizer">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Track 2 -->
+            <div class="track-item" data-index="1" data-color="#38bdf8">
+                <span class="track-number">02</span>
+                <button class="track-play-btn" data-index="1">▶</button>
+                <div class="track-info">
+                    <span class="track-title">Remaja</span>
+                    <span class="track-artist">Hivi!</span>
+                </div>
+                <span class="track-duration">3:45</span>
+                <div class="track-equalizer">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Track 3 -->
+            <div class="track-item" data-index="2" data-color="#f472b6">
+                <span class="track-number">03</span>
+                <button class="track-play-btn" data-index="2">▶</button>
+                <div class="track-info">
+                    <span class="track-title">Until I Found You</span>
+                    <span class="track-artist">Stephen Sanchez</span>
+                </div>
+                <span class="track-duration">3:57</span>
+                <div class="track-equalizer">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MISSING FILES BANNER (hidden by default) ===== -->
+        <div id="missingFilesBanner" style="display:none; margin-top:16px; padding:10px 16px; background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.2); border-radius:12px; text-align:center; color:#fbbf24; font-size:0.85rem;">
+            📁 <strong>Add your MP3s</strong> – place <code>perfect.mp3</code>, <code>remaja.mp3</code> &amp; <code>until_i_found_you.mp3</code> inside a <code>music/</code> folder to hear the real songs.
+        </div>
+
+    </div>
+</section>
+
+    <!-- ==================== SURPRISE ==================== -->
+    <section class="surprise">
+        <h2 class="section-title">One Last Thing 🎁</h2>
+        <button id="surpriseButton">Click Me ❤️</button>
+
+        <div id="cakeContainer">
+            <img id="cake" src="images/cake1.png" alt="Birthday Cake" />
+            <p class="cake-text">Drag across the cake to cut a slice 🎂</p>
+        </div>
+    </section>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js">
+    </script>
+
+    <!-- Canvas Confetti (for surprise) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1">
+    </script>
+
+    <script>
+        // --------------------------------------------------------------
+        // 1. INITIALIZE AOS (scroll animations)
+        // --------------------------------------------------------------
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out'
+        });
+
+        // --------------------------------------------------------------
+        // 2. CREATE STARS BACKGROUND
+        // --------------------------------------------------------------
+        (function createStars() {
+            const container = document.getElementById('starsContainer');
+            if (!container) return;
+            const count = 180;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+                star.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(star);
+            }
+        })();
+
+        // --------------------------------------------------------------
+        // 3. FLOATING ELEMENTS (🌸, 🐱, etc.)
+        // --------------------------------------------------------------
+        (function floatingItems() {
+            const container = document.getElementById('floating-elements');
+            if (!container) return;
+            const items = ['🌸', '🌸', '🌸', '🐱', '🐱', '🐾', '💙', '✨'];
+
+            function createFloatingItem() {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (20 + Math.random() * 25) + 'px';
+                el.style.animationDuration = (8 + Math.random() * 10) + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 18000);
+            }
+
+            // initial burst
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createFloatingItem, i * 300);
+            }
+            // continuous spawn
+            setInterval(createFloatingItem, 800);
+        })();
+
+        // --------------------------------------------------------------
+        // 4. SURPRISE BUTTON – SHOW CAKE
+        // --------------------------------------------------------------
+        const surpriseBtn = document.getElementById('surpriseButton');
+        const cakeContainer = document.getElementById('cakeContainer');
+
+        surpriseBtn.addEventListener('click', function() {
+            // Show the cake container
+            cakeContainer.style.display = 'block';
+            // Also trigger a small confetti burst as a preview
+            confetti({
+                particleCount: 60,
+                spread: 60,
+                origin: { y: 0.6 },
+                colors: ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3']
+            });
+            // Scroll to cake
+            cakeContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // --------------------------------------------------------------
+        // 5. CAKE DRAG – "CUT" INTERACTION
+        // --------------------------------------------------------------
+        const cake = document.getElementById('cake');
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let hasCut = false;
+
+        function triggerCut() {
+            if (hasCut) return;
+            hasCut = true;
+            // Big confetti explosion
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.5 },
+                colors: ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#1dd1a1', '#f368e0']
+            });
+            // Change text
+            const text = document.querySelector('.cake-text');
+            if (text) {
+                text.textContent = '🎉 You cut the cake! Happy Birthday Cella! 🎉';
+                text.style.color = '#ff6b6b';
+                text.style.fontSize = '1.6rem';
+            }
+            // Optionally change cake image to a sliced version? We don't have one, so we just add a glow.
+            cake.style.boxShadow = '0 0 60px rgba(255, 107, 107, 0.8)';
+        }
+
+        cake.addEventListener('mousedown', function(e) {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            cake.style.cursor = 'grabbing';
+        });
+
+        document.addEventListener('mousemove', function(e) {
+            if (!isDragging) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > 40) { // threshold for "cut"
+                triggerCut();
+                isDragging = false;
+                cake.style.cursor = 'grab';
+            }
+        });
+
+        document.addEventListener('mouseup', function() {
+            if (isDragging) {
+                isDragging = false;
+                cake.style.cursor = 'grab';
+            }
+        });
+
+        // Also support touch devices
+        cake.addEventListener('touchstart', function(e) {
+            const touch = e.touches[0];
+            isDragging = true;
+            startX = touch.clientX;
+            startY = touch.clientY;
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (!isDragging) return;
+            const touch = e.touches[0];
+            const dx = touch.clientX - startX;
+            const dy = touch.clientY - startY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > 40) {
+                triggerCut();
+                isDragging = false;
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', function() {
+            isDragging = false;
+        });
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
